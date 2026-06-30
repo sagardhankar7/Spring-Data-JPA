@@ -24,12 +24,14 @@ public class TodoServices {
     UserRepository userRepository;
 
     public Todo getTodoById(Long todoId){
-        // write code
-        return null;
+        return toDoRepository.findById(todoId).get();
     }
 
     public void addTodo(Long userId, Todo todo){
-        // write code
+        Users user = userServices.getUserById(userId);
+        user.getTodoList().add(todo);
+        userRepository.save(user);
+        toDoRepository.save(todo);
     }
 
     public void toggleTodoCompleted(Long todoId){
@@ -39,11 +41,20 @@ public class TodoServices {
     }
 
     public void updateTodo(Todo todo) { 
-
+        toDoRepository.save(todo);
     }
 
     public void deleteTodo(Long userId,Long todoId){ 
+        Users user = userServices.getUserById(userId);
+        List<Todo> list = user.getTodoList();
 
+        for (int i=0; i< list.size(); i++) {
+            Todo todo = user.getTodoList().get(i);
+            if (todo.getId()==todoId) user.getTodoList().remove(i);
+        }
+
+        userRepository.save(user);
+        toDoRepository.deleteById(todoId);
     }
 
 }
