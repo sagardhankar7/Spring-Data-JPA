@@ -71,5 +71,9 @@ public class MainService {
 	    students from the studentRepository.
 
 	 */
+
+	public List<Student> getAllStudentsByCourse(String course) {
+		return studentRepository.findAllByCourses_name(course);
+	}
 	
 }
